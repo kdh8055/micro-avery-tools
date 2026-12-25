@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="hgCeyUtpAJscBs4iMAGOwGsks7_qC5PuYllgiBPliyA" />
+  <title>Free Avery 5163 Shipping Label Template SVG</title>
+  <meta name="description" content="Create calibrated Avery 5163 shipping label sheets (2x4 inch, 10 per sheet) in exact pt." />
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #0f1115; color: #eef1f5; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { font-size: 28px; margin: 0 0 8px; }
+    .sub { color: #9aa3b2; font-size: 14px; margin: 0 0 24px; }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 20px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: #181b22; border: 1px solid #2a2f3a; border-radius: 12px; padding: 20px; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
+    .section-title { font-size: 12px; font-weight: 700; color: #cbd5e1; text-transform: uppercase; letter-spacing: 0.4px; }
+    .reset-btn { padding: 4px 10px; font-size: 11px; font-weight: 600; border-radius: 6px; border: 1px solid #334155; background: #0f1115; color: #9aa3b2; cursor: pointer; }
+    .reset-btn:hover { color: #eef1f5; border-color: #38bdf8; }
+    label { display: flex; justify-content: space-between; font-size: 12px; color: #9aa3b2; margin: 11px 0 4px; }
+    input[type="text"], select { width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid #2a2f3a; background: #0f1115; color: #eef1f5; font-size: 13px; font-family: inherit; }
+    input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 9px; font-size: 12.5px; color: #cbd5e1; cursor: pointer; }
+    .dl-btn { width: 100%; margin-top: 16px; padding: 12px; border: 0; border-radius: 8px; background: #38bdf8; color: #05131c; font-weight: 700; font-size: 14px; cursor: pointer; }
+    .dl-btn:hover { opacity: 0.9; }
+    .note { font-size: 11.5px; color: #7e8797; margin-top: 10px; line-height: 1.5; }
+    .preview { background: #e5e7eb; border-radius: 10px; padding: 18px; min-height: 460px; display: flex; align-items: center; justify-content: center; overflow: auto; }
+    .preview svg { background: #fff; box-shadow: 0 8px 24px rgba(0,0,0,0.18); max-width: 100%; max-height: 560px; height: auto; }
+    .monetize-box { margin-top: 26px; border: 1px solid #2a2f3a; border-radius: 12px; background: #12161f; padding: 18px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Avery 5163 Shipping Label Template SVG</h1>
+    <p class="sub">Fix misaligned home-printer label sheets with X/Y millimeter offset calibration. Export exact pt vector SVGs for Illustrator, Canva, and 100% scale printing.</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="section-head">
+          <span class="section-title">Label Sheet &amp; Calibration</span>
+          <button type="button" class="reset-btn" id="resetAll">Reset</button>
+        </div>
+
+        <label for="preset">Label Preset</label>
+        <select id="preset">
+          <option value="5160">Avery 5160 — Address (1" × 2.625", 30/sheet)</option>
+          <option value="5163" selected>Avery 5163 — Shipping (2" × 4", 10/sheet)</option>
+          <option value="5164">Avery 5164 — Shipping (3.33" × 4", 6/sheet)</option>
+          <option value="5167">Avery 5167 — Return (0.5" × 1.75", 80/sheet)</option>
+          <option value="22806">Avery 22806 — Round (2" dia, 12/sheet)</option>
+          <option value="thermal4x6">Thermal Shipping (4" × 6", 1/page)</option>
+        </select>
+
+        <div class="row2">
+          <div>
+            <label for="textColor">Text Color</label>
+            <select id="textColor">
+              <option value="#111111">Classic Black</option>
+              <option value="#dc2626">Alert Red (Fragile)</option>
+              <option value="#1d4ed8">Navy Blue</option>
+            </select>
+          </div>
+          <div>
+            <label for="printMode">Print Mode</label>
+            <select id="printMode">
+              <option value="all">Full Sheet</option>
+              <option value="first">Test Print (1st Only)</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="line1">Line 1 (Title / Name)</label>
+        <input id="line1" type="text" value="FRAGILE — HANDLE WITH CARE" />
+
+        <label for="line2">Line 2 (Subtext / Street)</label>
+        <input id="line2" type="text" value="Thank you for supporting our small business!" />
+
+        <label for="line3">Line 3 (Optional: City, State, ZIP)</label>
+        <input id="line3" type="text" placeholder="e.g., Austin, TX 78701" />
+
+        <label for="offsetX">X Offset (Left / Right) <span id="offsetXVal">0.0 mm</span></label>
+        <input id="offsetX" type="range" min="-10" max="10" step="0.5" value="0" />
+
+        <label for="offsetY">Y Offset (Up / Down) <span id="offsetYVal">0.0 mm</span></label>
+        <input id="offsetY" type="range" min="-10" max="10" step="0.5" value="0" />
+
+        <label class="check-row"><input id="showOutlines" type="checkbox" checked /> Show Cut / Margin Guide Outlines</label>
+        <label class="check-row"><input id="showCrosshair" type="checkbox" checked /> Show Alignment Test Crosshairs</label>
+        <label class="check-row"><input id="showScaleBar" type="checkbox" checked /> Include 1" / 25.4mm Scale Check Bar</label>
+
+        <button class="dl-btn" id="dl">Download Editable SVG</button>
+        <div class="note">Print at <strong>100% / Actual Size</strong> (never "Fit to Page"). Sized in exact points (pt) for Adobe Illustrator.</div>
+      </div>
+
+      <div class="card">
+        <div class="preview" id="preview"></div>
+      </div>
+    </div>
+
+    <div style="margin-top:24px;font-size:12px;line-height:1.8;color:#9aa3b2;"><strong>More Label Alignment SVGs:</strong> <a href="/templates/avery-5160-alignment-template.html" style="color:#38bdf8;text-decoration:none;">Avery 5160 Label Alignment Generator</a> · <a href="/templates/avery-5163-shipping-label-svg.html" style="color:#38bdf8;text-decoration:none;">Avery 5163 Shipping Label Template</a> · <a href="/templates/avery-5164-label-template-svg.html" style="color:#38bdf8;text-decoration:none;">Avery 5164 Large Label Alignment</a> · <a href="/templates/avery-5167-return-address-svg.html" style="color:#38bdf8;text-decoration:none;">Avery 5167 Return Address Label Maker</a> · <a href="/templates/avery-22806-round-label-svg.html" style="color:#38bdf8;text-decoration:none;">Avery 22806 Round 2-Inch Label Generator</a> · <a href="/templates/thermal-4x6-shipping-label-svg.html" style="color:#38bdf8;text-decoration:none;">4x6 Thermal Shipping Label Template</a> · <a href="/templates/fragile-sticker-avery-5160.html" style="color:#38bdf8;text-decoration:none;">Fragile Sticker Template for Avery 5160</a> · <a href="/templates/thank-you-label-avery-22806.html" style="color:#38bdf8;text-decoration:none;">Thank You Round Sticker (Avery 22806)</a> · <a href="/templates/avery-5260-alignment-svg.html" style="color:#38bdf8;text-decoration:none;">Avery 5260 Compatible Alignment Maker</a> · <a href="/templates/avery-8160-alignment-svg.html" style="color:#38bdf8;text-decoration:none;">Avery 8160 Inkjet Label Alignment</a></div>
+    <!-- Future AdSense / Gumroad slot -->
+    <div class="monetize-box">
+      <div style="font-size:15px; font-weight:700; color:#eef1f5; margin-bottom:6px;">
+        Need 30+ Commercial Avery &amp; Shipping Label Templates?
+      </div>
+      <div style="font-size:13px; color:#9aa3b2; margin-bottom:14px;">
+        Get ready-to-print Fragile, Thank You, Care Instruction &amp; Return Address templates for Avery 5160, 5163, 5164, 5167 &amp; 4×6 thermal printers in Adobe Illustrator (.AI) &amp; SVG formats.
+      </div>
+      <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+        <a href="https://kdhorizon20.gumroad.com/l/avery-label-pack" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#ff90e8; color:#111; font-weight:700; font-size:14px; text-decoration:none;">
+          Get 30+ AI &amp; SVG Templates ($4.99) &rarr;
+        </a>
+        <a href="https://paypal.me/kdh8055" target="_blank" rel="noopener"
+           style="display:inline-block; padding:10px 18px; border-radius:8px; background:#0070ba; color:#fff; font-weight:700; font-size:14px; text-decoration:none;">
+          Tip via PayPal &rarr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const IN_TO_PT = 72;
+    const MM_TO_PT = 2.83464567;
+
+    const LABELS = {
+      "5160": {
+        name: "Avery 5160", pageW: 8.5, pageH: 11,
+        cols: 3, rows: 10, lw: 2.625, lh: 1.0,
+        ml: 0.1875, mt: 0.5, gx: 0.125, gy: 0.0, round: false
+      },
+      "5163": {
+        name: "Avery 5163", pageW: 8.5, pageH: 11,
+        cols: 2, rows: 5, lw: 4.0, lh: 2.0,
+        ml: 0.15625, mt: 0.5, gx: 0.1875, gy: 0.0, round: false
+      },
+      "5164": {
+        name: "Avery 5164", pageW: 8.5, pageH: 11,
+        cols: 2, rows: 3, lw: 4.0, lh: 3.3333,
+        ml: 0.15625, mt: 0.5, gx: 0.1875, gy: 0.0, round: false
+      },
+      "5167": {
+        name: "Avery 5167", pageW: 8.5, pageH: 11,
+        cols: 4, rows: 20, lw: 1.75, lh: 0.5,
+        ml: 0.2969, mt: 0.5, gx: 0.3021, gy: 0.0, round: false
+      },
+      "22806": {
+        name: "Avery 22806 Round", pageW: 8.5, pageH: 11,
+        cols: 3, rows: 4, lw: 2.0, lh: 2.0,
+        ml: 0.75, mt: 0.75, gx: 0.5, gy: 0.5, round: true
+      },
+      "thermal4x6": {
+        name: "4x6 Thermal Label", pageW: 4.0, pageH: 6.0,
+        cols: 1, rows: 1, lw: 3.7, lh: 5.7,
+        ml: 0.15, mt: 0.15, gx: 0.0, gy: 0.0, round: false
+      }
+    };
+
+    const presetEl = document.getElementById("preset");
+    const textColorEl = document.getElementById("textColor");
+    const printModeEl = document.getElementById("printMode");
+    const line1El = document.getElementById("line1");
+    const line2El = document.getElementById("line2");
+    const line3El = document.getElementById("line3");
+    const offsetXEl = document.getElementById("offsetX");
+    const offsetYEl = document.getElementById("offsetY");
+    const offsetXVal = document.getElementById("offsetXVal");
+    const offsetYVal = document.getElementById("offsetYVal");
+    const showOutlinesEl = document.getElementById("showOutlines");
+    const showCrosshairEl = document.getElementById("showCrosshair");
+    const showScaleBarEl = document.getElementById("showScaleBar");
+    const previewEl = document.getElementById("preview");
+
+    document.getElementById("resetAll").addEventListener("click", () => {
+      presetEl.value = "5160";
+      textColorEl.value = "#111111";
+      printModeEl.value = "all";
+      line1El.value = "FRAGILE — HANDLE WITH CARE";
+      line2El.value = "Thank you for supporting our small business!";
+      line3El.value = "";
+      offsetXEl.value = 0;
+      offsetYEl.value = 0;
+      showOutlinesEl.checked = true;
+      showCrosshairEl.checked = true;
+      showScaleBarEl.checked = true;
+      render();
+    });
+
+    function esc(s) {
+      return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    }
+
+    function textC(x, y, fs, weight, fill, txt) {
+      return `<text x="${x.toFixed(2)}" y="${(y + fs * 0.35).toFixed(2)}" font-family="Arial, Helvetica, sans-serif" font-size="${fs.toFixed(2)}" font-weight="${weight}" fill="${fill}" text-anchor="middle" style="text-anchor:middle;">${esc(txt)}</text>`;
+    }
+
+    function buildSVG() {
+      const key = presetEl.value;
+      const spec = LABELS[key] || LABELS["5160"];
+      const W = spec.pageW * IN_TO_PT;
+      const H = spec.pageH * IN_TO_PT;
+      const oxMm = parseFloat(offsetXEl.value) || 0;
+      const oyMm = parseFloat(offsetYEl.value) || 0;
+      offsetXVal.textContent = `${oxMm.toFixed(1)} mm`;
+      offsetYVal.textContent = `${oyMm.toFixed(1)} mm`;
+
+      const ox = oxMm * MM_TO_PT;
+      const oy = oyMm * MM_TO_PT;
+      const lw = spec.lw * IN_TO_PT;
+      const lh = spec.lh * IN_TO_PT;
+      const ml = spec.ml * IN_TO_PT;
+      const mt = spec.mt * IN_TO_PT;
+      const gx = spec.gx * IN_TO_PT;
+      const gy = spec.gy * IN_TO_PT;
+
+      const tColor = textColorEl.value;
+      const firstOnly = printModeEl.value === "first";
+      const lines = [line1El.value.trim(), line2El.value.trim(), line3El.value.trim()].filter(Boolean);
+      const maxLen = Math.max(8, ...lines.map(l => l.length));
+      const fs1 = Math.min(18, Math.max(5.8, lh * (spec.round ? 0.11 : 0.15), Math.min((lw - 14) / maxLen * 1.45, 22)));
+      const fsSub = Math.max(4.8, fs1 * 0.72);
+
+      let outlines = "";
+      let content = "";
+
+      for (let r = 0; r < spec.rows; r++) {
+        for (let c = 0; c < spec.cols; c++) {
+          if (firstOnly && (r > 0 || c > 0)) continue;
+          const x = ml + c * (lw + gx) + ox;
+          const y = mt + r * (lh + gy) + oy;
+          const cx = x + lw / 2;
+          const cy = y + lh / 2;
+
+          if (showOutlinesEl.checked) {
+            if (spec.round) {
+              outlines += `<circle cx="${cx.toFixed(2)}" cy="${cy.toFixed(2)}" r="${(lw / 2).toFixed(2)}" fill="none" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3,2" />`;
+            } else {
+              outlines += `<rect x="${x.toFixed(2)}" y="${y.toFixed(2)}" width="${lw.toFixed(2)}" height="${lh.toFixed(2)}" rx="4" fill="none" stroke="#94a3b8" stroke-width="0.6" stroke-dasharray="3,2" />`;
+            }
+          }
+
+          if (showCrosshairEl.checked) {
+            const len = Math.min(6, lh * 0.16);
+            outlines += `<line x1="${(cx - len).toFixed(2)}" y1="${cy.toFixed(2)}" x2="${(cx + len).toFixed(2)}" y2="${cy.toFixed(2)}" stroke="#ef4444" stroke-width="0.5" />`;
+            outlines += `<line x1="${cx.toFixed(2)}" y1="${(cy - len).toFixed(2)}" x2="${cx.toFixed(2)}" y2="${(cy + len).toFixed(2)}" stroke="#ef4444" stroke-width="0.5" />`;
+          }
+
+          if (lines.length === 1) {
+            content += textC(cx, cy, fs1, "bold", tColor, lines[0]);
+          } else if (lines.length === 2) {
+            content += textC(cx, cy - fsSub * 0.65, fs1, "bold", tColor, lines[0]);
+            content += textC(cx, cy + fs1 * 0.58, fsSub, "normal", "#475569", lines[1]);
+          } else if (lines.length === 3) {
+            const step = Math.max(fsSub * 1.32, lh * 0.16);
+            content += textC(cx, cy - step, fs1, "bold", tColor, lines[0]);
+            content += textC(cx, cy, fsSub, "normal", "#334155", lines[1]);
+            content += textC(cx, cy + step, fsSub, "normal", "#475569", lines[2]);
+          }
+        }
+      }
+
+      let scaleBar = "";
+      if (showScaleBarEl.checked) {
+        const bx = 18;
+        const by = H - 18;
+        const bw = 72;
+        scaleBar += `<line x1="${bx}" y1="${by}" x2="${bx + bw}" y2="${by}" stroke="#111111" stroke-width="1.2" />`;
+        scaleBar += `<line x1="${bx}" y1="${by - 4}" x2="${bx}" y2="${by + 4}" stroke="#111111" stroke-width="1" />`;
+        scaleBar += `<line x1="${bx + bw}" y1="${by - 4}" x2="${bx + bw}" y2="${by + 4}" stroke="#111111" stroke-width="1" />`;
+        scaleBar += `<text x="${bx + bw + 6}" y="${by + 3}" font-family="Arial, sans-serif" font-size="6.5" fill="#475569">1.0 in (25.4 mm) — Offset X:${oxMm.toFixed(1)}mm / Y:${oyMm.toFixed(1)}mm</text>`;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" width="${W.toFixed(2)}" height="${H.toFixed(2)}" viewBox="0 0 ${W.toFixed(2)} ${H.toFixed(2)}">
+  <rect x="0" y="0" width="${W.toFixed(2)}" height="${H.toFixed(2)}" fill="#ffffff" />
+  <g id="GUIDES_DELETE_BEFORE_PRINT">${outlines}${scaleBar}</g>
+  <g id="EDITABLE_LABELS">${content}</g>
+</svg>`;
+    }
+
+    function render() { previewEl.innerHTML = buildSVG(); }
+    [presetEl, textColorEl, printModeEl, line1El, line2El, line3El, offsetXEl, offsetYEl, showOutlinesEl, showCrosshairEl, showScaleBarEl].forEach(el => el.addEventListener("input", render));
+    render();
+
+    document.getElementById("dl").addEventListener("click", () => {
+      const svg = buildSVG();
+      const blob = new Blob([svg], { type: "image/svg+xml" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      const ox = (parseFloat(offsetXEl.value) || 0).toFixed(1);
+      const oy = (parseFloat(offsetYEl.value) || 0).toFixed(1);
+      const modeTag = printModeEl.value === "first" ? "-test1" : "";
+      a.download = `label-${presetEl.value}-ox${ox}-oy${oy}${modeTag}.svg`;
+      a.click();
+    });
+  </script>
+</body>
+</html>
