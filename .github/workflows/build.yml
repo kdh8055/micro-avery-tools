@@ -1,0 +1,30 @@
+name: Auto Generate Avery Label SEO Pages
+on:
+  push:
+    branches: [ main ]
+    paths: [ 'index.html', 'generate_pages.py', '.github/workflows/build.yml' ]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python generate_pages.py
+      - run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add templates sitemap.xml
+          if ! git diff --staged --quiet; then
+            git commit -m "Auto update Avery label SEO pages"
+            git pull --rebase origin main
+            git push
+          else
+            echo "No changes to commit."
+          fi
