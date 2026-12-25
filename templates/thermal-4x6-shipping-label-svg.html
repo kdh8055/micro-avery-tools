@@ -197,6 +197,12 @@
       return `<text x="${x.toFixed(2)}" y="${(y + fs * 0.35).toFixed(2)}" font-family="Arial, Helvetica, sans-serif" font-size="${fs.toFixed(2)}" font-weight="${weight}" fill="${fill}" text-anchor="middle" style="text-anchor:middle;">${esc(txt)}</text>`;
     }
 
+    function fitFontSize(text, safeW, maxFs, minFs, widthFactor) {
+      const len = Math.max(1, text.length);
+      const byWidth = safeW / (len * widthFactor);
+      return Math.max(minFs, Math.min(maxFs, byWidth));
+    }
+
     function buildSVG() {
       const key = presetEl.value;
       const spec = LABELS[key] || LABELS["5160"];
@@ -219,9 +225,15 @@
       const tColor = textColorEl.value;
       const firstOnly = printModeEl.value === "first";
       const lines = [line1El.value.trim(), line2El.value.trim(), line3El.value.trim()].filter(Boolean);
-      const maxLen = Math.max(8, ...lines.map(l => l.length));
-      const fs1 = Math.min(18, Math.max(5.8, lh * (spec.round ? 0.11 : 0.15), Math.min((lw - 14) / maxLen * 1.45, 22)));
-      const fsSub = Math.max(4.8, fs1 * 0.72);
+
+      // Safe inner width with generous left/right margin
+      const safeW = lw * (spec.round ? 0.68 : 0.78);
+      const maxFs1 = Math.min(16, lh * (spec.round ? 0.11 : 0.14));
+      const maxFsSub = maxFs1 * 0.74;
+
+      const fs1 = lines[0] ? fitFontSize(lines[0], safeW, maxFs1, 5.2, 0.70) : maxFs1;
+      const fs2 = lines[1] ? fitFontSize(lines[1], safeW, maxFsSub, 4.6, 0.58) : maxFsSub;
+      const fs3 = lines[2] ? fitFontSize(lines[2], safeW, maxFsSub, 4.6, 0.58) : maxFsSub;
 
       let outlines = "";
       let content = "";
@@ -243,7 +255,7 @@
           }
 
           if (showCrosshairEl.checked) {
-            const len = Math.min(6, lh * 0.16);
+            const len = Math.min(6, lh * 0.14);
             outlines += `<line x1="${(cx - len).toFixed(2)}" y1="${cy.toFixed(2)}" x2="${(cx + len).toFixed(2)}" y2="${cy.toFixed(2)}" stroke="#ef4444" stroke-width="0.5" />`;
             outlines += `<line x1="${cx.toFixed(2)}" y1="${(cy - len).toFixed(2)}" x2="${cx.toFixed(2)}" y2="${(cy + len).toFixed(2)}" stroke="#ef4444" stroke-width="0.5" />`;
           }
@@ -251,13 +263,14 @@
           if (lines.length === 1) {
             content += textC(cx, cy, fs1, "bold", tColor, lines[0]);
           } else if (lines.length === 2) {
-            content += textC(cx, cy - fsSub * 0.65, fs1, "bold", tColor, lines[0]);
-            content += textC(cx, cy + fs1 * 0.58, fsSub, "normal", "#475569", lines[1]);
+            const gap = (fs1 + fs2) * 0.42;
+            content += textC(cx, cy - gap, fs1, "bold", tColor, lines[0]);
+            content += textC(cx, cy + gap, fs2, "normal", "#475569", lines[1]);
           } else if (lines.length === 3) {
-            const step = Math.max(fsSub * 1.32, lh * 0.16);
+            const step = Math.max((fs1 + fs2) * 0.65, lh * 0.16);
             content += textC(cx, cy - step, fs1, "bold", tColor, lines[0]);
-            content += textC(cx, cy, fsSub, "normal", "#334155", lines[1]);
-            content += textC(cx, cy + step, fsSub, "normal", "#475569", lines[2]);
+            content += textC(cx, cy, fs2, "normal", "#334155", lines[1]);
+            content += textC(cx, cy + step, fs3, "normal", "#475569", lines[2]);
           }
         }
       }
